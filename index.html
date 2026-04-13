@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy New Year 2083 HITMAN💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=DM+Mono:wght@300;400&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+/* ===== ROOT ===== */
+:root {
+  --rose:    #ff2d6b;
+  --gold:    #ffc55a;
+  --cream:   #fff5e6;
+  --deep:    #0d0007;
+  --wine:    #1a0011;
+  --blush:   #ff8fab;
+  --lilac:   #c77dff;
+  --teal:    #00f5d4;
+  --glow:    rgba(255,45,107,0.45);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--deep);
+  color: var(--cream);
+  font-family: 'DM Mono', monospace;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+#cursor {
+  position: fixed; z-index: 9999; pointer-events: none;
+  width: 18px; height: 18px;
+  border: 2px solid var(--rose);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  transition: width .2s, height .2s, background .2s, border-color .2s;
+  mix-blend-mode: difference;
+}
+#cursor.hovered { width:36px; height:36px; background: rgba(255,45,107,.2); border-color:var(--gold); }
+#cursor-dot {
+  position:fixed; z-index:9999; pointer-events:none;
+  width:5px; height:5px; background:var(--rose); border-radius:50%;
+  transform:translate(-50%,-50%);
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index: 1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 1.2rem 3rem;
+  background: linear-gradient(to bottom, rgba(13,0,7,0.95), transparent);
+  backdrop-filter: blur(4px);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  color: rgba(255,245,230,0.6);
+  text-decoration:none; font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase;
+  transition: color .3s;
+}
+.nav-links a:hover { color:var(--rose); }
+
+/* ===== HERO ===== */
+#hero {
+  position: relative; min-height:100vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  overflow:hidden; text-align:center; padding: 6rem 2rem 4rem;
+}
+
+/* Particle canvas */
+#hero-canvas { position:absolute; inset:0; z-index:0; }
+
+.hero-content { position:relative; z-index:2; }
+
+.hero-tag {
+  font-size:0.7rem; letter-spacing:0.35em; text-transform:uppercase;
+  color: var(--blush); border:1px solid rgba(255,143,171,.3);
+  padding:0.5rem 1.4rem; border-radius:100px; display:inline-block;
+  margin-bottom:2rem;
+  animation: fadeUp 1s ease both 0.3s;
+}
+
+.hero-year {
+  font-family:'Bebas Neue',sans-serif;
+  font-size: clamp(8rem, 25vw, 18rem);
+  line-height:0.85;
+  background: linear-gradient(135deg, #fff 0%, var(--gold) 35%, var(--rose) 60%, var(--lilac) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  filter: drop-shadow(0 0 60px rgba(255,197,90,.35));
+  animation: fadeUp 1.2s cubic-bezier(.16,1,.3,1) both 0.5s;
+}
+
+.hero-title {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-weight:300;
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  color: var(--cream); letter-spacing:0.06em;
+  margin-bottom: 1rem;
+  animation: fadeUp 1.2s ease both 0.8s;
+}
+
+.hero-sub {
+  font-size:0.75rem; letter-spacing:0.25em; color:rgba(255,245,230,0.45);
+  margin-bottom: 3rem;
+  animation: fadeUp 1.2s ease both 1s;
+}
+
+.hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+  animation: fadeUp 1.2s ease both 1.2s; }
+
+.btn-primary {
+  padding:1rem 2.5rem; background:var(--rose); color:#fff;
+  border:none; border-radius:4px; font-family:'DM Mono',monospace;
+  font-size:0.78rem; letter-spacing:0.15em; text-transform:uppercase;
+  cursor:pointer; transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 0 30px var(--glow);
+}
+.btn-primary:hover { transform:translateY(-3px); box-shadow: 0 10px 40px var(--glow); }
+
+.btn-outline {
+  padding:1rem 2.5rem; background:transparent; color:var(--cream);
+  border:1px solid rgba(255,245,230,.3); border-radius:4px;
+  font-family:'DM Mono',monospace; font-size:0.78rem;
+  letter-spacing:0.15em; text-transform:uppercase;
+  cursor:pointer; transition: border-color .2s, color .2s;
+}
+.btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+
+/* Scroll indicator */
+.scroll-hint {
+  position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  animation: fadeUp 1s ease both 1.8s;
+}
+.scroll-hint span { font-size:0.6rem; letter-spacing:0.3em; color:rgba(255,245,230,.35); }
+.scroll-line { width:1px; height:50px; background:linear-gradient(to bottom,rgba(255,45,107,.8),transparent); animation:scrollPulse 2s ease-in-out infinite; }
+@keyframes scrollPulse { 0%,100%{opacity:.3;transform:scaleY(0.5);transform-origin:top} 50%{opacity:1;transform:scaleY(1)} }
+
+/* ===== SECTION BASE ===== */
+section { padding: 8rem 2rem; max-width:1300px; margin:0 auto; }
+.section-label {
+  font-size:0.65rem; letter-spacing:0.4em; text-transform:uppercase;
+  color:var(--rose); margin-bottom:0.8rem;
+}
+.section-title {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:clamp(2.2rem,5vw,3.5rem); font-weight:300;
+  margin-bottom:1rem;
+}
+.section-title span { color:var(--gold); }
+
+/* ===== COUNTDOWN ===== */
+#countdown-section {
+  text-align:center; padding:6rem 2rem;
+  background: radial-gradient(ellipse at center, rgba(255,45,107,.08) 0%, transparent 70%);
+  border-top:1px solid rgba(255,45,107,.12);
+  border-bottom:1px solid rgba(255,45,107,.12);
+}
+.countdown-grid { display:flex; justify-content:center; gap:1.5rem; margin-top:3rem; flex-wrap:wrap; }
+.cd-box {
+  background: rgba(255,255,255,0.04);
+  border:1px solid rgba(255,197,90,.2);
+  border-radius:12px; padding:2rem 2.5rem;
+  min-width:110px; position:relative; overflow:hidden;
+}
+.cd-box::before {
+  content:''; position:absolute; inset:-1px;
+  background: linear-gradient(135deg,rgba(255,45,107,.15),transparent,rgba(255,197,90,.1));
+  border-radius:12px; z-index:0;
+}
+.cd-num {
+  font-family:'Bebas Neue',sans-serif; font-size:4rem; line-height:1;
+  background:linear-gradient(135deg,var(--cream),var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  position:relative; z-index:1;
+}
+.cd-label {
+  font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase;
+  color:rgba(255,245,230,.4); position:relative; z-index:1; margin-top:0.4rem;
+}
+
+/* ===== LOVE LETTER ===== */
+#letter-section { max-width:860px; }
+.letter-card {
+  background: linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,45,107,.04));
+  border:1px solid rgba(255,197,90,.2);
+  border-radius:20px; padding:4rem;
+  position:relative; overflow:hidden;
+}
+.letter-card::after {
+  content:'💌'; position:absolute; top:-20px; right:2rem;
+  font-size:6rem; opacity:0.06;
+}
+.letter-card p {
+  font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:300;
+  font-size:1.25rem; line-height:2; color:rgba(255,245,230,.85);
+  margin-bottom:1.5rem;
+}
+.letter-sig {
+  font-family:'Cormorant Garamond',serif; font-weight:600;
+  font-size:1.5rem; color:var(--rose); text-align:right;
+}
+
+/* ===== GAMES ===== */
+#games-section { text-align:center; }
+.games-intro { max-width:540px; margin:0 auto 3rem; }
+.games-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1.5rem; margin-top:2rem; text-align:left;
+}
+.game-card {
+  background: rgba(255,255,255,.04);
+  border:1px solid rgba(255,197,90,.15);
+  border-radius:16px; padding:2rem; position:relative; overflow:hidden;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+.game-card:hover { transform:translateY(-6px); border-color:rgba(255,45,107,.4); box-shadow:0 20px 50px rgba(255,45,107,.15); }
+.game-badge {
+  font-size:0.58rem; letter-spacing:0.3em; text-transform:uppercase;
+  background:rgba(255,45,107,.15); color:var(--rose); border-radius:100px;
+  padding:0.3rem 0.8rem; display:inline-block; margin-bottom:1rem;
+}
+.game-title { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.6rem; margin-bottom:0.5rem; }
+.game-desc { font-size:0.72rem; color:rgba(255,245,230,.5); line-height:1.7; margin-bottom:1.5rem; }
+.game-emoji { font-size:2.5rem; margin-bottom:1rem; display:block; }
+.game-play-btn {
+  width:100%; padding:0.85rem; background:transparent;
+  border:1px solid rgba(255,197,90,.3); border-radius:8px;
+  color:var(--gold); font-family:'DM Mono',monospace; font-size:0.7rem;
+  letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; transition:.2s;
+}
+.game-play-btn:hover { background:rgba(255,197,90,.08); border-color:var(--gold); }
+
+/* ===== GAME MODAL ===== */
+.game-modal {
+  position:fixed; inset:0; z-index:5000;
+  background:rgba(13,0,7,.97); backdrop-filter:blur(20px);
+  display:none; align-items:center; justify-content:center; padding:2rem;
+  flex-direction:column;
+}
+.game-modal.open { display:flex; }
+.modal-inner {
+  background: rgba(255,255,255,.04);
+  border:1px solid rgba(255,197,90,.2);
+  border-radius:20px; padding:2.5rem; width:100%; max-width:600px;
+  position:relative; max-height:90vh; overflow-y:auto;
+}
+.modal-close {
+  position:absolute; top:1rem; right:1rem;
+  background:transparent; border:1px solid rgba(255,245,230,.2); color:var(--cream);
+  width:40px; height:40px; border-radius:50%; font-size:1.1rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; transition:.2s;
+}
+.modal-close:hover { background:rgba(255,45,107,.2); border-color:var(--rose); }
+.modal-title { font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:.1em; margin-bottom:1.5rem; }
+
+/* ===== GAME 1: LOVE QUIZ ===== */
+.quiz-q { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.3rem; margin-bottom:1.5rem; line-height:1.5; }
+.quiz-opts { display:flex; flex-direction:column; gap:0.75rem; }
+.quiz-opt {
+  padding:0.9rem 1.2rem; border:1px solid rgba(255,245,230,.15);
+  border-radius:8px; background:transparent; color:var(--cream);
+  font-family:'DM Mono',monospace; font-size:0.78rem; cursor:pointer;
+  text-align:left; transition:.2s; letter-spacing:0.05em;
+}
+.quiz-opt:hover { border-color:var(--rose); background:rgba(255,45,107,.08); }
+.quiz-opt.correct { border-color:var(--teal); background:rgba(0,245,212,.08); color:var(--teal); }
+.quiz-opt.wrong { border-color:var(--rose); background:rgba(255,45,107,.08); color:var(--rose); }
+.quiz-score { font-size:0.75rem; color:rgba(255,245,230,.4); margin-bottom:1rem; }
+.quiz-feedback { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.1rem; margin-top:1rem; min-height:2rem; }
+
+/* ===== GAME 2: CATCH HEARTS ===== */
+#hearts-canvas {
+  width:100%; height:300px; border:1px solid rgba(255,45,107,.2);
+  border-radius:12px; cursor:crosshair; display:block;
+  background: rgba(255,255,255,.02);
+}
+.game-hud {
+  display:flex; justify-content:space-between; margin-bottom:1rem;
+  font-size:0.75rem; color:rgba(255,245,230,.5); letter-spacing:0.1em;
+}
+.game-hud span { color:var(--gold); font-weight:400; }
+
+/* ===== GAME 3: MEMORY ===== */
+.memory-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:10px;
+  margin-bottom:1.5rem;
+}
+.mem-card {
+  aspect-ratio:1; border-radius:10px; cursor:pointer;
+  background: rgba(255,255,255,.05); border:1px solid rgba(255,197,90,.15);
+  display:flex; align-items:center; justify-content:center; font-size:1.8rem;
+  transition: transform .3s, background .3s;
+  user-select:none;
+}
+.mem-card.flipped, .mem-card.matched {
+  background:rgba(255,45,107,.12); border-color:rgba(255,45,107,.4);
+}
+.mem-card.matched { background:rgba(0,245,212,.08); border-color:var(--teal); pointer-events:none; }
+.mem-card .front { display:none; }
+.mem-card.flipped .front, .mem-card.matched .front { display:block; }
+.mem-card .back { font-size:1.6rem; }
+.mem-card.flipped .back, .mem-card.matched .back { display:none; }
+.mem-stats { display:flex; gap:2rem; font-size:0.75rem; color:rgba(255,245,230,.4); margin-bottom:1rem; }
+.mem-stats span { color:var(--gold); }
+
+/* ===== WISH SECTION ===== */
+#wish-section { max-width:800px; text-align:center; }
+.wish-box {
+  background:rgba(255,255,255,.03); border:1px solid rgba(199,125,255,.2);
+  border-radius:16px; padding:3rem; margin-top:2.5rem; position:relative;
+}
+#wishDisplay {
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:1.6rem; line-height:1.7; color:var(--cream);
+  min-height:5rem; margin-bottom:2rem;
+}
+.wish-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align:center; padding:4rem 2rem;
+  border-top:1px solid rgba(255,45,107,.1);
+  background: linear-gradient(to top, rgba(255,45,107,.05), transparent);
+}
+.footer-hearts { font-size:1.5rem; margin-bottom:1rem; letter-spacing:0.3em; animation:heartbeat 1.5s ease-in-out infinite; }
+@keyframes heartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+footer p { font-size:0.65rem; letter-spacing:0.2em; color:rgba(255,245,230,.3); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.reveal { opacity:0; transform:translateY(40px); transition:opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ===== FLOATING HEARTS BG ===== */
+.bg-hearts { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.bh { position:absolute; bottom:-80px; font-size:var(--s); animation:floatUp var(--d) ease-in infinite var(--dl); opacity:0; }
+@keyframes floatUp { 0%{opacity:0;transform:translateY(0) rotate(0)} 10%{opacity:.5} 90%{opacity:.1} 100%{opacity:0;transform:translateY(-110vh) rotate(25deg)} }
+
+/* ===== FIREWORKS ===== */
+#fw-canvas { position:fixed; inset:0; z-index:1; pointer-events:none; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav { padding:1rem 1.5rem; }
+  .nav-links { display:none; }
+  section { padding:5rem 1.2rem; }
+  .letter-card { padding:2rem; }
+  .letter-card p { font-size:1.05rem; }
+}
+
+/* ===== LOADING SCREEN ===== */
+#loader {
+  position:fixed; inset:0; z-index:99999;
+  background:var(--deep); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:1.5rem;
+  transition: opacity 0.8s ease;
+}
+#loader.done { opacity:0; pointer-events:none; }
+.loader-year {
+  font-family:'Bebas Neue',sans-serif; font-size:6rem;
+  background:linear-gradient(90deg,var(--rose),var(--gold),var(--lilac),var(--rose));
+  background-size:300%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  animation:shimmer 2s linear infinite;
+}
+@keyframes shimmer { to{background-position:300%} }
+.loader-bar { width:200px; height:2px; background:rgba(255,255,255,.1); border-radius:2px; overflow:hidden; }
+.loader-fill { height:100%; background:linear-gradient(90deg,var(--rose),var(--gold)); border-radius:2px; animation:fill 1.8s ease forwards; }
+@keyframes fill { from{width:0} to{width:100%} }
+.loader-text { font-size:0.65rem; letter-spacing:0.3em; color:rgba(255,245,230,.4); }
+</style>
+</head>
+<body>
+
+<!-- ===== LOADER ===== -->
+<div id="loader">
+  <div class="loader-year">2083</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-text">PREPARING SOMETHING SPECIAL...</div>
+</div>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<!-- Floating bg hearts -->
+<div class="bg-hearts" id="bgHearts"></div>
+
+<!-- Fireworks canvas -->
+<canvas id="fw-canvas"></canvas>
+
+<!-- ===== GAME MODALS ===== -->
+
+<!-- Quiz Modal -->
+<div class="game-modal" id="modal-quiz">
+  <div class="modal-inner">
+    <button class="modal-close" onclick="closeModal('modal-quiz')">✕</button>
+    <div class="modal-title">💘 Love Quiz</div>
+    <div class="quiz-score">Question <span id="q-num">1</span> / <span id="q-total">6</span> &nbsp;|&nbsp; Score: <span id="q-score">0</span></div>
+    <div class="quiz-q" id="quiz-q"></div>
+    <div class="quiz-opts" id="quiz-opts"></div>
+    <div class="quiz-feedback" id="quiz-fb"></div>
+  </div>
+</div>
+
+<!-- Hearts Catch Modal -->
+<div class="game-modal" id="modal-catch">
+  <div class="modal-inner">
+    <button class="modal-close" onclick="closeModal('modal-catch')">✕</button>
+    <div class="modal-title">🎯 Catch My Heart</div>
+    <div class="game-hud">
+      <div>Score: <span id="catch-score">0</span></div>
+      <div>Lives: <span id="catch-lives">3</span></div>
+      <div>Time: <span id="catch-timer">30</span>s</div>
+    </div>
+    <canvas id="hearts-canvas"></canvas>
+    <div style="text-align:center;margin-top:1rem">
+      <button class="btn-primary" id="catch-start" onclick="startCatch()">START GAME</button>
+    </div>
+    <div id="catch-msg" style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;margin-top:1rem;color:var(--blush)"></div>
+  </div>
+</div>
+
+<!-- Memory Modal -->
+<div class="game-modal" id="modal-memory">
+  <div class="modal-inner">
+    <button class="modal-close" onclick="closeModal('modal-memory')">✕</button>
+    <div class="modal-title">🧠 Memory of Us</div>
+    <div class="mem-stats">
+      Moves: <span id="mem-moves">0</span> &nbsp; Matches: <span id="mem-matched">0</span>/8
+    </div>
+    <div class="memory-grid" id="mem-grid"></div>
+    <button class="btn-outline" onclick="initMemory()" style="width:100%;margin-top:0.5rem">SHUFFLE & RESTART</button>
+    <div id="mem-msg" style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;margin-top:1rem;color:var(--blush)"></div>
+  </div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-logo">NYE 2083</div>
+  <ul class="nav-links">
+    <li><a href="#countdown-section">Countdown</a></li>
+    <li><a href="#letter-section">Letter</a></li>
+    <li><a href="#games-section">Games</a></li>
+    <li><a href="#wish-section">Wishes</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero" style="max-width:100%;padding:0">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-tag">✦ For You, My Love ✦</div>
+    <div class="hero-year">2083</div>
+    <h1 class="hero-title">Happy New Year, Merry ko bacchaa</h1>
+    <p class="hero-sub">A whole new year to love you even more</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="launchFireworks(); document.getElementById('countdown-section').scrollIntoView({behavior:'smooth'})">🎆 CELEBRATE!</button>
+      <button class="btn-outline" onclick="document.getElementById('letter-section').scrollIntoView({behavior:'smooth'})">Read My Letter</button>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== COUNTDOWN ===== -->
+<div id="countdown-section">
+  <div style="max-width:800px;margin:0 auto;padding:0 2rem">
+    <div class="section-label reveal">Time we've spent in 2083</div>
+    <h2 class="section-title reveal">Every Second <span>Matters</span></h2>
+    <div class="countdown-grid reveal">
+      <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-label">Days</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Hours</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">Minutes</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">Seconds</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOVE LETTER ===== -->
+<section id="letter-section">
+  <div class="section-label reveal">From the bottom of my heart</div>
+  <h2 class="section-title reveal">A Letter <span>For You</span></h2>
+  <div class="letter-card reveal">
+    <p>My darling,</p>
+    <p>As 2083 unfolds before us, I find myself overwhelmed by a love so full it spills into every corner of my days. You are my favorite text message, my favorite laugh, my favorite everything.</p>
+    <p>This year, I don't just wish for fireworks in the sky — I wish for quiet mornings with you, silly moments that make us cry-laugh, and the kind of love that grows deeper with every passing season.</p>
+    <p>Thank you for choosing me, again and again, in every small and grand way. Thank you for being my home.</p>
+    <p>Here's to 2083 — our year. Every single day of it.</p>
+    <div class="letter-sig">Yours, always & forever 💕</div>
+  </div>
+</section>
+
+<!-- ===== GAMES ===== -->
+<section id="games-section">
+  <div class="games-intro">
+    <div class="section-label reveal">Fun & Games</div>
+    <h2 class="section-title reveal">Play <span>With Me</span></h2>
+    <p style="font-size:0.75rem;color:rgba(255,245,230,.45);letter-spacing:0.1em;line-height:1.8" class="reveal">Three mini-games made with love, just for you 💕</p>
+  </div>
+  <div class="games-grid">
+    <div class="game-card reveal">
+      <span class="game-emoji">💘</span>
+      <div class="game-badge">Quiz</div>
+      <div class="game-title">How Well Do You Know Me?</div>
+      <p class="game-desc">Answer 6 questions about our love story. Let's see how well you really know me, babe.</p>
+      <button class="game-play-btn" onclick="openModal('modal-quiz'); initQuiz()">— PLAY NOW —</button>
+    </div>
+    <div class="game-card reveal">
+      <span class="game-emoji">🎯</span>
+      <div class="game-badge">Action</div>
+      <div class="game-title">Catch My Heart</div>
+      <p class="game-desc">Hearts are falling — catch them before they disappear! Dodge the broken ones.</p>
+      <button class="game-play-btn" onclick="openModal('modal-catch')">— PLAY NOW —</button>
+    </div>
+    <div class="game-card reveal">
+      <span class="game-emoji">🧠</span>
+      <div class="game-badge">Memory</div>
+      <div class="game-title">Memory of Us</div>
+      <p class="game-desc">Match the love-themed pairs. Each pair you find is a little memory we share.</p>
+      <button class="game-play-btn" onclick="openModal('modal-memory'); initMemory()">— PLAY NOW —</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WISH SECTION ===== -->
+<section id="wish-section" style="max-width:800px;margin:0 auto;text-align:center">
+  <div class="section-label reveal">2083 Wishes</div>
+  <h2 class="section-title reveal">What I <span>Wish For Us</span></h2>
+  <div class="wish-box reveal">
+    <div id="wishDisplay">Click to reveal a wish for us ✨</div>
+    <div class="wish-btns">
+      <button class="btn-primary" onclick="showWish()">✨ New Wish</button>
+      <button class="btn-outline" onclick="launchFireworks()">🎆 Fireworks!</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-hearts">❤️ 💕 ❤️</div>
+  <p>Made with every bit of love I have · Happy New Year 2083</p>
+  <p style="margin-top:0.5rem">You are my greatest adventure 🌟</p>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+// ===== CURSOR =====
+const cur = document.getElementById('cursor');
+const curDot = document.getElementById('cursor-dot');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top  = e.clientY + 'px';
+  curDot.style.left = e.clientX + 'px';
+  curDot.style.top  = e.clientY + 'px';
+});
+document.querySelectorAll('button,a,.mem-card,.quiz-opt').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('hovered'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('hovered'));
+});
+
+// ===== LOADER =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('done');
+    setTimeout(launchFireworks, 300);
+  }, 2000);
+});
+
+// ===== BG HEARTS =====
+const bh = document.getElementById('bgHearts');
+['❤️','💕','💗','💖','🌸','✨'].forEach((ch,i) => {
+  for(let j=0;j<4;j++){
+    const d = document.createElement('div');
+    d.className='bh';
+    d.textContent=ch;
+    d.style.cssText=`left:${Math.random()*100}%;--s:${(Math.random()*1+0.6).toFixed(1)}rem;--d:${(Math.random()*10+8).toFixed(1)}s;--dl:${(Math.random()*12).toFixed(1)}s;`;
+    bh.appendChild(d);
+  }
+});
+
+// ===== HERO PARTICLE CANVAS =====
+const hc = document.getElementById('hero-canvas');
+const hctx = hc.getContext('2d');
+let pts = [];
+function resizeHC(){hc.width=innerWidth;hc.height=innerHeight;}
+resizeHC(); window.addEventListener('resize',resizeHC);
+for(let i=0;i<80;i++){
+  pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,
+    r:Math.random()*1.5+.5,alpha:Math.random()*.5+.2});
+}
+function animHC(){
+  hctx.clearRect(0,0,hc.width,hc.height);
+  pts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=hc.width; if(p.x>hc.width)p.x=0;
+    if(p.y<0)p.y=hc.height; if(p.y>hc.height)p.y=0;
+    hctx.beginPath();
+    hctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    hctx.fillStyle=`rgba(255,197,90,${p.alpha})`;
+    hctx.fill();
+  });
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y;
+    const dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<120){
+      hctx.strokeStyle=`rgba(255,45,107,${0.12*(1-dist/120)})`;
+      hctx.lineWidth=0.6;
+      hctx.beginPath();hctx.moveTo(pts[i].x,pts[i].y);hctx.lineTo(pts[j].x,pts[j].y);hctx.stroke();
+    }
+  }
+  requestAnimationFrame(animHC);
+}
+animHC();
+
+// ===== FIREWORKS =====
+const fwc = document.getElementById('fw-canvas');
+const fwx = fwc.getContext('2d');
+let fwParts=[];
+function resizeFW(){fwc.width=innerWidth;fwc.height=innerHeight;}
+resizeFW(); window.addEventListener('resize',resizeFW);
+function burst(x,y){
+  const cols=['#ff2d6b','#ffc55a','#c77dff','#ff8fab','#00f5d4','#fff5e6'];
+  const col=cols[Math.floor(Math.random()*cols.length)];
+  for(let i=0;i<70;i++){
+    const a=(Math.PI*2/70)*i, sp=Math.random()*6+2;
+    fwParts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,alpha:1,r:Math.random()*3+1,color:col,trail:[]});
+  }
+}
+function launchFireworks(){
+  for(let i=0;i<8;i++) setTimeout(()=>burst(Math.random()*innerWidth*.8+innerWidth*.1,Math.random()*innerHeight*.5+80),i*250);
+}
+function animFW(){
+  fwx.clearRect(0,0,fwc.width,fwc.height);
+  for(let i=fwParts.length-1;i>=0;i--){
+    const p=fwParts[i];
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.07; p.alpha-=0.016;
+    if(p.alpha<=0){fwParts.splice(i,1);continue;}
+    fwx.globalAlpha=p.alpha;
+    fwx.fillStyle=p.color;
+    fwx.beginPath();fwx.arc(p.x,p.y,p.r,0,Math.PI*2);fwx.fill();
+  }
+  fwx.globalAlpha=1;
+  requestAnimationFrame(animFW);
+}
+animFW();
+
+// ===== COUNTDOWN =====
+function tick(){
+  const now=new Date(), start=new Date('2083-01-01T00:00:00');
+  const diff=Math.max(0,now-start);
+  document.getElementById('cd-days').textContent=String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-hours').textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cd-mins').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cd-secs').textContent=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
+
+// ===== SCROLL REVEAL =====
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ===== MODALS =====
+function openModal(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+document.querySelectorAll('.game-modal').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) closeModal(m.id); });
+});
+
+// ===== QUIZ GAME =====
+const quizData = [
+  {q:"What's my absolute favorite thing about you?",opts:["Your smile","Your kindness","The way you make me laugh","All of the above"],ans:3,comment:"It's literally all of it. You're too perfect. 😭"},
+  {q:"If we were a movie genre, we'd be…",opts:["Action thriller","Romantic comedy","Fantasy adventure","Heartwarming drama"],ans:2,comment:"A rom-com with the best script ever written. 🎬"},
+  {q:"What do I do when I miss you?",opts:["Scroll through your photos","Listen to 'our song'","Re-read our old chats","All of the above"],ans:3,comment:"You guessed it — all of the above, every time. 💕"},
+  {q:"What's the first thing I notice when you walk into a room?",opts:["Your eyes","Your smile","Your energy","Your style"],ans:2,comment:"That smile that makes the whole world disappear. 😍"},
+  {q:"If I could give you one gift in 2083 it would be…",opts:["A lifetime of my love","World travel together","Every happiness you deserve","All of the above"],ans:3,comment:"Every single one of them, every day. 🌍"},
+  {q:"My biggest wish for us in 2083 is…",opts:["More adventures","Deeper love","Growing together","All of the above"],ans:3,comment:"Yes, yes, and yes. Let's have it all. 🥂"},
+];
+let qIdx=0, qScore=0;
+function initQuiz(){
+  qIdx=0; qScore=0;
+  document.getElementById('q-total').textContent=quizData.length;
+  showQuestion();
+}
+function showQuestion(){
+  if(qIdx>=quizData.length){ endQuiz(); return; }
+  const d=quizData[qIdx];
+  document.getElementById('q-num').textContent=qIdx+1;
+  document.getElementById('q-score').textContent=qScore;
+  document.getElementById('quiz-q').textContent=d.q;
+  document.getElementById('quiz-fb').textContent='';
+  const opts=document.getElementById('quiz-opts');
+  opts.innerHTML='';
+  d.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.textContent=o;
+    btn.onclick=()=>answerQ(i,btn);
+    opts.appendChild(btn);
+  });
+}
+function answerQ(chosen, btn){
+  const d=quizData[qIdx];
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+  if(chosen===d.ans){ btn.classList.add('correct'); qScore++; }
+  else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.quiz-opt')[d.ans].classList.add('correct');
+  }
+  document.getElementById('quiz-fb').textContent=d.comment;
+  document.getElementById('q-score').textContent=qScore;
+  qIdx++;
+  setTimeout(showQuestion,1800);
+}
+function endQuiz(){
+  document.getElementById('quiz-q').textContent=`You scored ${qScore}/${quizData.length}! 🎉`;
+  document.getElementById('quiz-opts').innerHTML='<button class="btn-primary" style="margin-top:1rem" onclick="initQuiz()">PLAY AGAIN</button>';
+  document.getElementById('quiz-fb').textContent=qScore>=5?'Perfect! You know me so well. I love you! 💕':'You\'re still my favourite person regardless! 😘';
+}
+
+// ===== CATCH HEARTS GAME =====
+let catchRunning=false, catchScore=0, catchLives=3, catchTime=30, catchInterval, catchTimerInt, catchObjects=[];
+const chc=document.getElementById('hearts-canvas');
+const chx=chc.getContext('2d');
+function resizeCHC(){ chc.width=chc.offsetWidth; chc.height=chc.offsetHeight||300; }
+resizeCHC();
+function startCatch(){
+  resizeCHC();
+  catchRunning=true; catchScore=0; catchLives=3; catchTime=30; catchObjects=[];
+  document.getElementById('catch-score').textContent=0;
+  document.getElementById('catch-lives').textContent=3;
+  document.getElementById('catch-timer').textContent=30;
+  document.getElementById('catch-msg').textContent='';
+  document.getElementById('catch-start').style.display='none';
+  clearInterval(catchInterval); clearInterval(catchTimerInt);
+  catchInterval=setInterval(spawnCatch,700);
+  catchTimerInt=setInterval(()=>{
+    catchTime--;
+    document.getElementById('catch-timer').textContent=catchTime;
+    if(catchTime<=0) endCatch();
+  },1000);
+  animCatch();
+}
+function spawnCatch(){
+  catchObjects.push({
+    x:Math.random()*(chc.width-40)+20,y:-30,
+    vy:Math.random()*2+1.5,
+    type:Math.random()<0.75?'heart':'broken',
+    size:Math.random()*14+18,
+    emoji:Math.random()<0.75?['❤️','💕','💖','💗'][Math.floor(Math.random()*4)]:'💔'
+  });
+}
+function animCatch(){
+  if(!catchRunning)return;
+  chx.clearRect(0,0,chc.width,chc.height);
+  catchObjects.forEach((o,i)=>{
+    o.y+=o.vy;
+    chx.font=`${o.size*2}px serif`;
+    chx.textAlign='center';
+    chx.fillText(o.emoji,o.x,o.y);
+    if(o.y>chc.height+40){
+      if(o.type==='heart'){ catchLives--; document.getElementById('catch-lives').textContent=catchLives; if(catchLives<=0){endCatch();return;} }
+      catchObjects.splice(i,1);
+    }
+  });
+  requestAnimationFrame(animCatch);
+}
+chc.addEventListener('click',e=>{
+  if(!catchRunning)return;
+  const rect=chc.getBoundingClientRect();
+  const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+  for(let i=catchObjects.length-1;i>=0;i--){
+    const o=catchObjects[i];
+    const dx=mx-o.x, dy=my-o.y;
+    if(Math.sqrt(dx*dx+dy*dy)<o.size*1.2){
+      if(o.type==='heart'){ catchScore+=10; document.getElementById('catch-score').textContent=catchScore; }
+      else { catchLives--; document.getElementById('catch-lives').textContent=catchLives; if(catchLives<=0){endCatch();return;} }
+      catchObjects.splice(i,1); break;
+    }
+  }
+});
+function endCatch(){
+  catchRunning=false; clearInterval(catchInterval); clearInterval(catchTimerInt);
+  document.getElementById('catch-start').style.display='inline-block';
+  document.getElementById('catch-msg').textContent=catchScore>=100?`Amazing! ${catchScore} pts! You caught my heart! 💕`:`${catchScore} points! My heart is still yours. 💕`;
+}
+
+// ===== MEMORY GAME =====
+const memEmojis=['❤️','💕','🌸','✨','💖','🌹','🦋','🥂'];
+let memCards=[], memFlipped=[], memMoves=0, memMatchCount=0, memLocked=false;
+function initMemory(){
+  memMoves=0; memMatchCount=0; memFlipped=[]; memLocked=false;
+  document.getElementById('mem-moves').textContent=0;
+  document.getElementById('mem-matched').textContent=0;
+  document.getElementById('mem-msg').textContent='';
+  const pairs=[...memEmojis,...memEmojis].sort(()=>Math.random()-.5);
+  const grid=document.getElementById('mem-grid');
+  grid.innerHTML='';
+  memCards=[];
+  pairs.forEach((em,i)=>{
+    const c=document.createElement('div');
+    c.className='mem-card';
+    c.innerHTML=`<span class="back">💝</span><span class="front">${em}</span>`;
+    c.dataset.emoji=em; c.dataset.idx=i;
+    c.addEventListener('click',()=>flipCard(c));
+    grid.appendChild(c);
+    memCards.push(c);
+  });
+}
+function flipCard(c){
+  if(memLocked||c.classList.contains('flipped')||c.classList.contains('matched'))return;
+  c.classList.add('flipped');
+  memFlipped.push(c);
+  if(memFlipped.length===2){
+    memMoves++; document.getElementById('mem-moves').textContent=memMoves;
+    memLocked=true;
+    setTimeout(()=>{
+      const [a,b]=memFlipped;
+      if(a.dataset.emoji===b.dataset.emoji){
+        a.classList.add('matched'); b.classList.add('matched');
+        memMatchCount++;
+        document.getElementById('mem-matched').textContent=memMatchCount;
+        if(memMatchCount===8) document.getElementById('mem-msg').textContent='You matched all our memories! 💕 I love you!';
+      } else { a.classList.remove('flipped'); b.classList.remove('flipped'); }
+      memFlipped=[]; memLocked=false;
+    },800);
+  }
+}
+
+// ===== WISHES =====
+const wishes=[
+  "May 2083 bring you a thousand reasons to smile and just one person to share them with — me. 💕",
+  "I wish for more sunrise walks, midnight talks, and every quiet moment in between — with you.",
+  "May this year be the beginning of everything we've always dreamed of, together.",
+  "I wish for us: more adventures, more laughter, more of that thing we do where we talk until 3am.",
+  "May 2083 be so good to you that you forget every hard thing that came before.",
+  "I wish for us to grow — deeper in love, fuller in joy, richer in memories.",
+  "May every day this year feel like the kind of day you never want to end. ✨",
+  "I wish for the universe to know: you are the best thing in my world.",
+];
+let wishIdx=0;
+function showWish(){
+  const el=document.getElementById('wishDisplay');
+  el.style.opacity=0;
+  setTimeout(()=>{
+    el.textContent=wishes[wishIdx%wishes.length];
+    wishIdx++;
+    el.style.transition='opacity .6s'; el.style.opacity=1;
+  },300);
+}
+</script>
+</body>
+</html>
